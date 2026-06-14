@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>Zingo Notes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           100% OFFLINE ADVANCED UI CSS
+           ========================================== */
+        :root {
+            --bg-color: #ffffff;
+            --surface-color: #f9fafb;
+            --surface-hover: #f3f4f6;
+            --border-color: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --brand-color: #2563eb;
+            --brand-light: #eff6ff;
+            --danger-color: #ef4444;
+            --danger-light: #fef2f2;
+            --warning-color: #eab308; /* EXACT FAVORITE MENU COLOR */
+            --success-color: #10b981;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* ADVANCED PREMIUM DARK MODE */
+        html.dark {
+            --bg-color: #0f172a;      
+            --surface-color: #1e293b; 
+            --surface-hover: #334155; 
+            --border-color: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --brand-color: #3b82f6;
+            --brand-light: rgba(59, 130, 246, 0.15);
+            --danger-color: #ef4444;
+            --danger-light: rgba(239, 68, 68, 0.15);
+            --warning-color: #eab308;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-primary); 
+            overflow: hidden; 
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        ::-webkit-scrollbar { display: none; }
+
+        .material-symbols-rounded { 
+            font-family: 'Material Symbols Rounded', sans-serif !important;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+            transition: color 0.2s;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            max-width: 1em;
+            max-height: 1em;
+            overflow: hidden;
+            white-space: nowrap;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        .icon { width: 24px; height: 24px; min-width: 24px; min-height: 24px; flex-shrink: 0; fill: currentColor; display: inline-block; vertical-align: middle; }
+        .icon-sm { width: 20px; height: 20px; min-width: 20px; min-height: 20px; }
+        .icon-lg { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+
+        .app-title { font-size: 24px; font-weight: 900; color: var(--brand-color); letter-spacing: -0.5px; }
+
+        .page { display: none; height: 100vh; height: 100dvh; width: 100vw; flex-direction: column; position: absolute; top: 0; left: 0; background: var(--bg-color); z-index: 10; }
+        .page.active { display: flex; animation: fadeIn 0.2s ease-in-out; }
+        
+        .tab-content { display: none; flex: 1; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; padding: 20px; padding-top: 16px; }
+        .tab-content.active { display: block; }
+
+        .app-header { padding: 16px 20px 12px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; background: var(--bg-color); }
+        
+        .nav-bar { position: fixed; bottom: 0; width: 100%; height: 70px; display: flex; justify-content: space-evenly; align-items: center; border-top: 1px solid var(--border-color); background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 40; padding-bottom: 4px;}
+        .nav-btn { display: flex; flex-direction: column; justify-content: center; width: 20%; color: var(--text-muted); background: none; border: none; font-size: 10px; font-weight: 700; cursor: pointer; align-items: center;}
+        .nav-btn svg { margin-bottom: 4px; transition: transform 0.2s; }
+        .nav-btn.active { color: var(--brand-color); }
+        .nav-btn.active svg { transform: scale(1.1); fill: var(--brand-color); }
+
+        .fab { position: fixed; bottom: 90px; right: 20px; width: 56px; height: 56px; border-radius: 18px; background: var(--brand-color); color: white; border: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); z-index: 40; cursor: pointer; }
+        .fab:active { transform: scale(0.9); }
+        
+        .btn-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-color); color: var(--text-primary); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .btn-icon:active { transform: scale(0.9); }
+
+        .btn-primary { width: 100%; background: var(--brand-color); color: white; font-weight: bold; padding: 16px; border-radius: 16px; border: none; font-size: 16px; cursor: pointer; margin-bottom: 12px; transition: background 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+        .btn-primary:active { transform: scale(0.97); }
+        
+        .btn-danger { width: 100%; background: var(--danger-light); color: var(--danger-color); font-weight: bold; padding: 16px; border-radius: 16px; border: none; font-size: 15px; cursor: pointer; transition: background 0.3s;}
+        .btn-danger:active { transform: scale(0.97); }
+
+        .search-box { background: var(--bg-color); border-radius: 18px; padding: 12px; display: flex; align-items: center; margin-bottom: 24px; border: 2px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .search-input { flex: 1; background: transparent; border: none; outline: none; font-size: 16px; font-weight: 600; color: var(--text-primary); margin-left: 12px; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        
+        .card { background: var(--surface-color); padding: 16px; border-radius: 20px; border: 1px solid var(--border-color); position: relative; cursor: pointer; text-align: left; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;}
+        .card:active { transform: scale(0.98); }
+        .note-card { height: auto; min-height: 85px; }
+        .card-title { font-weight: 800; font-size: 16px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 85%; color: var(--text-primary); pointer-events: none;}
+        .card-date { font-size: 11px; font-weight: 700; color: var(--brand-color); text-transform: uppercase; letter-spacing: 0.5px; margin-top: auto; pointer-events: none;}
+        
+        .folder-icon-box { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); pointer-events: none;}
+
+        .section-title { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .spacer { height: 120px; width: 100%; flex-shrink: 0; }
+        .hidden { display: none !important; }
+
+        .bottom-sheet { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .bottom-sheet.active { opacity: 1; pointer-events: auto; }
+        .bottom-sheet-content { background: var(--bg-color); width: 100%; border-radius: 32px 32px 0 0; padding: 24px; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); max-height: 90vh; overflow-y: auto; }
+        .bottom-sheet.active .bottom-sheet-content { transform: translateY(0); }
+        .drag-handle { width: 48px; height: 5px; background: var(--text-muted); opacity: 0.3; border-radius: 10px; margin: 0 auto 24px auto; }
+        
+        .bs-menu-btn { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px; background: transparent; border: none; font-size: 15px; font-weight: bold; color: var(--text-primary); border-radius: 16px; cursor: pointer; text-align: left; }
+        .bs-menu-btn:active { background: var(--surface-hover); }
+
+        .editor-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 8px; border-bottom: 1px solid var(--border-color); background: var(--bg-color); flex-shrink: 0;}
+        .editor-title-input { font-size: 28px; font-weight: 900; border: none; background: transparent; color: var(--text-primary); outline: none; width: 100%; margin-bottom: 16px; margin-top: 16px; }
+        .editor-content-input { font-size: 16px; border: none; background: transparent; color: var(--text-primary); outline: none; width: 100%; flex: 1; resize: none; line-height: 1.6; }
+        .folder-badge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--surface-color); border-radius: 10px; font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; width: fit-content; margin-top: 16px; margin-left: 20px; transition: all 0.3s ease; }
+
+        .color-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; transition: transform 0.2s; }
+        .color-circle:active { transform: scale(0.85); }
+        
+        .slide-screen { transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex !important; pointer-events: none; flex-direction: column; position: absolute; inset: 0; background: var(--bg-color); z-index: 50; }
+        .slide-screen.active-slide { transform: translateX(0); pointer-events: auto; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .toggle-bg { width: 44px; height: 24px; background: var(--text-muted); opacity: 0.5; border-radius: 99px; position: relative; transition: all 0.3s; cursor: pointer;}
+        .toggle-bg.active { background: var(--brand-color); opacity: 1; }
+        .toggle-dot { width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        .toggle-bg.active .toggle-dot { transform: translateX(20px); }
+
+        .menu-list-item { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 16px; background: transparent; border: none; border-bottom: 1px solid var(--border-color); text-align: left; cursor: pointer; transition: background 0.2s;}
+        .menu-list-item:last-child { border-bottom: none; }
+        .menu-list-item:active { background: var(--surface-hover); border-radius: 12px;}
+        .menu-list-item span.text { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+
+        /* NEW OTP STYLE PIN INPUTS */
+        .pin-container { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
+        .pin-box { width: 45px; height: 55px; border-radius: 12px; border: 2px solid var(--border-color); background: var(--surface-color); text-align: center; font-size: 24px; font-weight: 900; color: var(--text-primary); outline: none; transition: border-color 0.2s; }
+        .pin-box:focus { border-color: var(--brand-color); }
+    </style>
+</head>
+<body>
+
+    <svg style="display: none;">
+        <symbol id="ic-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+        <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></symbol>
+        <symbol id="ic-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 12.01 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 12.01 14 9.5 14z"/></symbol>
+        <symbol id="ic-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+        <symbol id="ic-more" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+        <symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+        <symbol id="ic-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+        <symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></symbol>
+        <symbol id="ic-bookmark-add" viewBox="0 0 24 24"><path d="M21 7h-2v2h-2V7h-2V5h2V3h2v2h2v2zm-4 4V8h-2V6H7c-1.1 0-2 .9-2 2v13l7-3 7 3V11z"/></symbol>
+        <symbol id="ic-bookmark-remove" viewBox="0 0 24 24"><path d="M21 7h-6V5h6v2zm-4 4V8h-2V6H7c-1.1 0-2 .9-2 2v13l7-3 7 3V11z"/></symbol>
+        <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol>
+        <symbol id="ic-sun" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8 11h2v-2.95h-2V21.5zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8zM12 5.5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/></symbol>
+        <symbol id="ic-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+        <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+        <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+        <symbol id="ic-lock-open" viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"/></symbol>
+        <symbol id="ic-move" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 12v-3h-4v-4h4V8l5 5-5 5z"/></symbol>
+        <symbol id="ic-share" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></symbol>
+        <symbol id="ic-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+        <symbol id="ic-txt" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+        <symbol id="ic-history" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+        <symbol id="ic-restore" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+        <symbol id="ic-delete-sweep" viewBox="0 0 24 24"><path d="M15 16h4v2h-4zm0-8h7v2h-7zm0 4h6v2h-6zM3 18c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V8H3v10zM14 5h-3l-1-1H6L5 5H2v2h12z"/></symbol>
+        <symbol id="ic-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+        <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></symbol>
+        <symbol id="ic-settings" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></symbol>
+        <symbol id="ic-database" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4zM4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4zm0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4z"/></symbol>
+        <symbol id="ic-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+        <symbol id="ic-code" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></symbol>
+        <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></symbol>
+        <symbol id="ic-gavel" viewBox="0 0 24 24"><path d="M1 21h12v2H1zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83L5.24 8.07zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66L12.32 1z"/></symbol>
+        <symbol id="ic-support" viewBox="0 0 24 24"><path d="M21 12.22C21 6.73 16.74 3 12 3c-4.69 0-9 3.65-9 9.28-.6.34-1 .98-1 1.72v2c0 1.1.9 2 2 2h1v-6.1c0-3.87 3.13-7 7-7s7 3.13 7 7V19h-8v2h8c1.1 0 2-.9 2-2v-1.22c.59-.31 1-.92 1-1.64v-2.3c0-.7-.41-1.31-1-1.62z"/></symbol>
+        <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+        <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M19 4h-2V2h-2v2h-2v2h2v2h2V6h2zM11.5 9.5L9 3 6.5 9.5 0 12l6.5 2.5L9 21l2.5-6.5L18 12l-6.5-2.5z"/></symbol>
+        <symbol id="ic-mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+        <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></symbol>
+    </svg>
+
+    <div id="app-screen" class="page active">
+        
+        <header class="app-header">
+            <div>
+                <h1 class="app-title">Zingo Notes</h1>
+                <p style="font-size:12px; font-weight:500; color:var(--text-muted);" id="header-sub">All your notes</p>
+            </div>
+            <div style="display:flex; gap:8px;" id="header-actions">
+                <button class="btn-icon" onclick="switchTab('search')"><svg class="icon"><use href="#ic-search"></use></svg></button>
+                <button class="btn-icon" onclick="toggleDarkMode()"><svg class="icon" id="theme-icon"><use href="#ic-moon"></use></svg></button>
+            </div>
+        </header>
+
+        <div id="tab-home" class="tab-content active">
+            <div>
+                <h2 class="section-title">All Notes</h2>
+                <div id="home-recent-grid" class="grid-2"></div>
+            </div>
+            <div class="spacer"></div>
+        </div>
+
+        <div id="tab-folders" class="tab-content">
+            <div id="folders-list" class="grid-2"></div>
+            <div class="spacer"></div>
+        </div>
+
+        <div id="tab-search" class="tab-content">
+            <div class="search-box">
+                <svg class="icon" style="color:var(--brand-color)"><use href="#ic-search"></use></svg>
+                <input type="text" id="search-input" oninput="performSearch()" class="search-input" placeholder="Search titles...">
+            </div>
+            
+            <div id="search-history-container" class="hidden" style="margin-bottom:24px;">
+                <div class="flex-between" style="margin-bottom:12px;">
+                    <h2 class="section-title" style="margin:0;"><svg class="icon icon-sm"><use href="#ic-history"></use></svg> Recent Searches</h2>
+                    <button onclick="clearSearchHistory()" style="background:none; border:none; color:var(--brand-color); font-weight:bold; font-size:11px; text-transform:uppercase; cursor:pointer;">Clear</button>
+                </div>
+                <div id="search-history-list" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+            </div>
+
+            <h2 id="search-result-title" class="section-title hidden">Results</h2>
+            <div id="search-results-list" class="grid-1"></div>
+            <div class="spacer"></div>
+        </div>
+
+        <div id="tab-trash" class="tab-content">
+            <div id="trash-list" class="grid-1"></div>
+            <div class="spacer"></div>
+        </div>
+
+        <div id="tab-more" class="tab-content">
+            <div style="margin-bottom:24px;">
+                <h3 class="section-title" style="color:var(--brand-color);"><svg class="icon icon-sm"><use href="#ic-settings"></use></svg> App Settings</h3>
+                <div style="background:var(--surface-color); border-radius:20px; border:1px solid var(--border-color); overflow:hidden;">
+                    <div class="flex-between" style="padding:16px; border-bottom:1px solid var(--border-color);">
+                        <div>
+                            <p style="font-weight:bold; font-size:14px; color:var(--text-primary);">Dark Mode</p>
+                            <p style="font-size:11px; color:var(--text-secondary);">Premium Deep Slate UI</p>
+                        </div>
+                        <div id="dark-toggle" class="toggle-bg" onclick="toggleDarkMode()"><div class="toggle-dot"></div></div>
+                    </div>
+                    <div class="flex-between" style="padding:16px;">
+                        <div>
+                            <p style="font-weight:bold; font-size:14px; color:var(--text-primary);">Note Layout (1 Line)</p>
+                            <p style="font-size:11px; color:var(--text-secondary);">Show notes in a list</p>
+                        </div>
+                        <div id="view-toggle" class="toggle-bg" onclick="toggleViewMode()"><div class="toggle-dot"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom:24px;">
+                <h3 class="section-title" style="color:var(--brand-color);"><svg class="icon icon-sm"><use href="#ic-database"></use></svg> Storage Backup</h3>
+                <div class="flex-between" style="background:var(--surface-color); padding:16px; border-radius:16px; border:1px solid var(--border-color); margin-bottom:12px;">
+                    <span style="font-size:13px; font-weight:bold; color:var(--text-secondary);">Total Notes Created</span>
+                    <span style="font-size:16px; font-weight:900; color:var(--text-primary);" id="total-notes-count">0</span>
+                </div>
+                <div style="display:flex; gap:12px;">
+                    <button onclick="exportJSON()" style="flex:1; background:var(--surface-color); padding:16px; border-radius:16px; border:1px solid var(--border-color); display:flex; flex-direction:column; align-items:center; cursor:pointer; transition: background 0.2s;">
+                        <svg class="icon" style="color:var(--brand-color); margin-bottom:4px;"><use href="#ic-download"></use></svg>
+                        <span style="font-size:12px; font-weight:bold; color:var(--text-primary);">Export Backup</span>
+                    </button>
+                    <button onclick="document.getElementById('import-file').click()" style="flex:1; background:var(--surface-color); padding:16px; border-radius:16px; border:1px solid var(--border-color); display:flex; flex-direction:column; align-items:center; cursor:pointer; transition: background 0.2s;">
+                        <svg class="icon" style="color:var(--text-muted); margin-bottom:4px;"><use href="#ic-upload"></use></svg>
+                        <span style="font-size:12px; font-weight:bold; color:var(--text-muted);">Import Backup</span>
+                    </button>
+                    <input type="file" id="import-file" class="hidden" accept=".json" onchange="importBackup(event)">
+                </div>
+            </div>
+
+            <div style="margin-bottom:24px;">
+                <h3 class="section-title" style="color:var(--brand-color);"><svg class="icon icon-sm"><use href="#ic-info"></use></svg> About Zingo</h3>
+                <div style="background:var(--surface-color); border-radius:20px; border:1px solid var(--border-color); overflow:hidden;">
+                    <button class="menu-list-item" onclick="openInfoScreen('about')"><svg class="icon" style="color: #3b82f6;"><use href="#ic-info"></use></svg><span class="text">About Zingo</span></button>
+                    <button class="menu-list-item" onclick="openInfoScreen('developer')"><svg class="icon" style="color: #8b5cf6;"><use href="#ic-code"></use></svg><span class="text">About Developer</span></button>
+                    <button class="menu-list-item" onclick="openInfoScreen('privacy')"><svg class="icon" style="color: #10b981;"><use href="#ic-shield"></use></svg><span class="text">Privacy Policy</span></button>
+                    <button class="menu-list-item" onclick="openInfoScreen('terms')"><svg class="icon" style="color: #f59e0b;"><use href="#ic-gavel"></use></svg><span class="text">Terms & Conditions</span></button>
+                    <button class="menu-list-item" onclick="openInfoScreen('support')"><svg class="icon" style="color: #ec4899;"><use href="#ic-support"></use></svg><span class="text">Contact Support</span></button>
+                    <button class="menu-list-item" onclick="openInfoScreen('feedback')"><svg class="icon" style="color: #06b6d4;"><use href="#ic-chat"></use></svg><span class="text">Feedback</span></button>
+                    <button class="menu-list-item" onclick="openBS('bs-rate')"><svg class="icon" style="color: #facc15;"><use href="#ic-star"></use></svg><span class="text">Rate Zingo Notes</span></button>
+                    <button class="menu-list-item" onclick="openBS('bs-share')"><svg class="icon" style="color: #6366f1;"><use href="#ic-share"></use></svg><span class="text">Share App</span></button>
+                    <button class="menu-list-item" onclick="openInfoScreen('whatsnew')"><svg class="icon" style="color: #ef4444;"><use href="#ic-sparkles"></use></svg><span class="text">What's New</span></button>
+                    <div class="flex-between" style="padding:16px; background:var(--surface-hover);"><span style="font-size:13px; font-weight:bold; color:var(--text-muted);">App Version</span><span style="font-size:13px; font-weight:bold; color:var(--brand-color);">v1.0.0</span></div>
+                </div>
+            </div>
+            <div class="spacer"></div>
+        </div>
+
+        <button id="fab" class="fab" onclick="handleFabClick()">
+            <svg class="icon-lg" id="fab-icon"><use href="#ic-add"></use></svg>
+        </button>
+
+        <nav class="nav-bar">
+            <button onclick="switchTab('home')" class="nav-btn active" data-target="home"><svg class="icon"><use href="#ic-home"></use></svg>Home</button>
+            <button onclick="switchTab('folders')" class="nav-btn" data-target="folders"><svg class="icon"><use href="#ic-folder"></use></svg>Folders</button>
+            <button onclick="switchTab('search')" class="nav-btn" data-target="search"><svg class="icon"><use href="#ic-search"></use></svg>Search</button>
+            <button onclick="switchTab('trash')" class="nav-btn" data-target="trash"><svg class="icon"><use href="#ic-delete"></use></svg>Trash</button>
+            <button onclick="switchTab('more')" class="nav-btn" data-target="more"><svg class="icon"><use href="#ic-grid"></use></svg>More</button>
+        </nav>
+    </div>
+
+    <div id="info-screen" class="slide-screen">
+        <header class="app-header">
+            <button onclick="closeInfoScreen()" class="btn-icon"><svg class="icon"><use href="#ic-back"></use></svg></button>
+            <h2 id="info-screen-title" style="font-size:20px; font-weight:bold;"></h2>
+            <div style="width:40px;"></div>
+        </header>
+        <div id="info-screen-scroll" style="flex:1; overflow-y:auto; padding:20px;">
+            <div id="info-screen-content"></div>
+            <div class="spacer"></div>
+        </div>
+    </div>
+
+    <div id="folder-view-screen" class="slide-screen">
+        <header class="app-header">
+            <button onclick="closeFolderView()" class="btn-icon"><svg class="icon"><use href="#ic-back"></use></svg></button>
+            <h2 id="folder-view-title" style="font-size:20px; font-weight:bold; display:flex; align-items:center; gap:8px;"></h2>
+            <div style="width:40px;"></div>
+        </header>
+        <div style="flex:1; overflow-y:auto; padding:20px;">
+            <div id="folder-notes-grid" class="grid-2"></div>
+            <div class="spacer"></div>
+        </div>
+        <button class="fab" onclick="openEditor(null, currentFolderId)"><svg class="icon-lg"><use href="#ic-add"></use></svg></button>
+    </div>
+
+    <div id="editor-screen" class="slide-screen">
+        <header class="editor-header">
+            <button onclick="closeEditor()" class="btn-icon"><svg class="icon"><use href="#ic-back"></use></svg></button>
+            <div style="display:flex; gap:4px;">
+                <button id="btn-fav" onclick="actionToggleFav()" class="btn-icon" style="background:transparent;"><svg class="icon" id="fav-icon"><use href="#ic-bookmark-add"></use></svg></button>
+                <button onclick="prepareAndOpenNoteOptions('editor')" class="btn-icon" style="background:transparent;"><svg class="icon"><use href="#ic-more"></use></svg></button>
+            </div>
+        </header>
+        <div id="editor-folder-badge" class="folder-badge">
+            <svg class="icon-sm" id="editor-folder-icon"><use href="#ic-folder"></use></svg> 
+            <span id="editor-folder-label">UNFOLDED</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; padding:0 20px 24px 20px; overflow-y:auto;">
+            <input type="text" id="note-title" oninput="autoSaveNote()" maxlength="100" placeholder="Title (Max 100 char)" class="editor-title-input">
+            <textarea id="note-content" oninput="autoSaveNote()" placeholder="Start typing..." class="editor-content-input"></textarea>
+        </div>
+    </div>
+
+    <!-- ADVANCED OTP PIN BOTTOM SHEET -->
+    <div id="bs-pin" class="bottom-sheet" onclick="closeBS('bs-pin')">
+        <div class="bottom-sheet-content" style="text-align:center;" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <h2 id="pin-title" style="font-size:22px; font-weight:bold; margin-bottom:8px;">Enter PIN</h2>
+            <p id="pin-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:24px;">Enter a 6-digit PIN.</p>
+            
+            <div class="pin-container" id="otp-inputs">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+            </div>
+
+            <p id="pin-error" class="hidden" style="color:var(--danger-color); font-size:12px; font-weight:bold; margin-bottom:16px;"></p>
+        </div>
+    </div>
+
+    <div id="bs-note-options" class="bottom-sheet" onclick="closeBS('bs-note-options')">
+        <div class="bottom-sheet-content" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <h3 class="section-title">Note Actions</h3>
+            <div style="display:flex; flex-direction:column;">
+                <button class="bs-menu-btn" onclick="actionToggleLock()"><svg class="icon" style="color:#0ea5e9"><use href="#ic-lock" id="opt-lock-icon"></use></svg> <span id="opt-lock-text">Lock Note</span></button>
+                <button class="bs-menu-btn" onclick="actionToggleFav()"><svg class="icon" style="color:var(--warning-color)"><use href="#ic-bookmark-add" id="opt-fav-icon"></use></svg> <span id="opt-fav-text">Add to Favorites</span></button>
+                <button class="bs-menu-btn" onclick="actionMoveToFolder()"><svg class="icon" style="color:var(--brand-color)"><use href="#ic-move"></use></svg> Move to Folder</button>
+                <div style="height:1px; background:var(--border-color); margin:8px 0;"></div>
+                <button class="bs-menu-btn" onclick="actionShareNote()"><svg class="icon" style="color:#06b6d4"><use href="#ic-share"></use></svg> Share Note</button>
+                <button class="bs-menu-btn" onclick="actionDuplicate()"><svg class="icon" style="color:var(--success-color)"><use href="#ic-copy"></use></svg> Duplicate</button>
+                <button class="bs-menu-btn" onclick="actionExportTxt()"><svg class="icon" style="color:#a855f7"><use href="#ic-txt"></use></svg> Export as TXT</button>
+                <button class="bs-menu-btn" style="color:var(--danger-color);" onclick="actionDelete()"><svg class="icon"><use href="#ic-delete"></use></svg> Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bs-move-folder" class="bottom-sheet" onclick="closeBS('bs-move-folder')">
+        <div class="bottom-sheet-content" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <h3 class="section-title">Select Folder</h3>
+            <div id="move-folder-list" style="display:flex; flex-direction:column; max-height:50vh; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <div id="bs-folder" class="bottom-sheet" onclick="closeBS('bs-folder')">
+        <div class="bottom-sheet-content" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <h2 id="bs-folder-title" style="font-size:20px; font-weight:bold; margin-bottom:24px;">New Folder</h2>
+            <p class="section-title">Folder Name</p>
+            <input type="text" id="new-folder-name" placeholder="Type name..." style="width:100%; background:transparent; border:none; border-bottom:2px solid var(--border-color); font-size:18px; font-weight:bold; color:var(--text-primary); padding-bottom:8px; margin-bottom:24px; outline:none; transition: border-color 0.3s;">
+            <p class="section-title">Pick a Color</p>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:32px; justify-items:center;" id="color-picker"></div>
+            <button id="btn-save-folder" onclick="saveFolder()" class="btn-primary" style="margin-bottom:12px; box-shadow:none;">Save Folder</button>
+            <button id="btn-delete-folder" onclick="deleteCurrentFolder()" class="btn-danger hidden">Delete Folder</button>
+        </div>
+    </div>
+
+    <div id="bs-share" class="bottom-sheet" onclick="closeBS('bs-share')">
+        <div class="bottom-sheet-content" style="text-align:center;" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <div style="font-size:40px; margin-bottom:8px;">📒</div>
+            <h2 style="font-size:22px; font-weight:900; margin-bottom:4px;">Zingo Notes</h2>
+            <p style="font-size:12px; font-weight:bold; color:var(--brand-color); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">Write • Save • Remember</p>
+            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:24px; line-height:1.6;">A simple, private and offline-first notes app designed to help you organize your thoughts.<br><br><b>Developed by Sazzidul Corporation.</b></p>
+            <button class="btn-primary" style="background:var(--surface-color); color:var(--text-muted); cursor:not-allowed;">Coming Soon</button>
+        </div>
+    </div>
+
+    <div id="bs-rate" class="bottom-sheet" onclick="closeBS('bs-rate')">
+        <div class="bottom-sheet-content" style="text-align:center;" onclick="event.stopPropagation()">
+            <div id="rate-default-ui">
+                <div class="drag-handle"></div>
+                <h2 style="font-size:22px; font-weight:900; margin-bottom:8px;">Enjoying Zingo Notes?</h2>
+                <p style="font-size:14px; color:var(--text-secondary); margin-bottom:24px;">Your feedback helps us improve and grow.</p>
+                <div style="display:flex; justify-content:center; gap:8px; margin-bottom:32px; color:var(--text-muted); opacity: 0.3;" id="rate-stars">
+                    <svg class="icon" style="width:48px; height:48px; cursor:pointer;" onclick="selectStar(1)"><use href="#ic-star"></use></svg>
+                    <svg class="icon" style="width:48px; height:48px; cursor:pointer;" onclick="selectStar(2)"><use href="#ic-star"></use></svg>
+                    <svg class="icon" style="width:48px; height:48px; cursor:pointer;" onclick="selectStar(3)"><use href="#ic-star"></use></svg>
+                    <svg class="icon" style="width:48px; height:48px; cursor:pointer;" onclick="selectStar(4)"><use href="#ic-star"></use></svg>
+                    <svg class="icon" style="width:48px; height:48px; cursor:pointer;" onclick="selectStar(5)"><use href="#ic-star"></use></svg>
+                </div>
+                <button id="btn-submit-rate" class="btn-primary hidden" onclick="submitRatingInApp()">Submit Rating</button>
+            </div>
+            <div id="rate-thank-you-ui" class="hidden" style="padding:16px 0;">
+                <div class="drag-handle"></div>
+                <div style="font-size:50px; margin-bottom:8px;">🎉</div>
+                <h3 style="font-size:20px; font-weight:900; margin-bottom:8px;">Thank You!</h3>
+                <p style="font-size:14px; color:var(--text-secondary); margin-bottom:24px;">We appreciate your feedback. Please rate us on Play Store once the app is live.</p>
+                <button onclick="closeBS('bs-rate')" class="btn-primary" style="background:var(--surface-color); color:var(--text-primary);">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return "";
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        const AppRouter = {
+            stack: [],
+            push: function(id, type) { history.pushState({ modal: id, type: type }, ''); this.stack.push({ id, type }); },
+            pop: function() { if(this.stack.length > 0) history.back(); },
+            init: function() {
+                window.addEventListener('popstate', (e) => {
+                    if (this.stack.length > 0) {
+                        const top = this.stack.pop();
+                        const el = document.getElementById(top.id);
+                        if (el) el.classList.remove(top.type === 'bs' ? 'active' : 'active-slide');
+                        
+                        if (top.id === 'editor-screen') closeEditorLogic();
+                        if (top.id === 'folder-view-screen') { currentFolderId = null; loadData('folders'); }
+                        if (top.id === 'info-screen') setTimeout(() => { document.getElementById('info-screen').style.display = 'none'; }, 300);
+                        if (top.id === 'bs-rate') resetRateDialog();
+                        if (top.id === 'bs-pin') { const inputs = document.querySelectorAll('.pin-box'); inputs.forEach(i=>i.value=''); }
+                    } else {
+                        if (activeTab !== 'home') {
+                            switchTabUI('home');
+                            history.pushState(null, ''); 
+                        }
+                    }
+                });
+            }
+        };
+
+        function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 5); }
+
+        let viewMode = 'grid';
+        function initTheme() {
+            const isDark = localStorage.getItem('zingo_theme') === 'dark';
+            if(isDark) { document.documentElement.classList.add('dark'); document.getElementById('dark-toggle').classList.add('active'); document.getElementById('theme-icon').innerHTML = '<use href="#ic-sun"></use>'; }
+            else { document.getElementById('theme-icon').innerHTML = '<use href="#ic-moon"></use>'; }
+            viewMode = localStorage.getItem('zingo_view') || 'grid';
+            if(viewMode === 'list') { document.getElementById('view-toggle').classList.add('active'); }
+        }
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark'); localStorage.setItem('zingo_theme', isDark ? 'dark' : 'light');
+            document.getElementById('dark-toggle').classList.toggle('active', isDark); document.getElementById('theme-icon').innerHTML = isDark ? '<use href="#ic-sun"></use>' : '<use href="#ic-moon"></use>';
+        }
+        function toggleViewMode() {
+            viewMode = viewMode === 'grid' ? 'list' : 'grid'; localStorage.setItem('zingo_view', viewMode);
+            document.getElementById('view-toggle').classList.toggle('active', viewMode === 'list'); loadData(activeTab); if(currentFolderId) renderFolderView();
+        }
+        function getGridClass() { return viewMode === 'list' ? 'grid-1' : 'grid-2'; }
+
+        const defaultFolders = [{id:'f1', name:'Personal', color:'#3b82f6', createdAt: 1}, {id:'f2', name:'Study', color:'#10b981', createdAt: 2}, {id:'f3', name:'Work', color:'#f59e0b', createdAt: 3}, {id:'f4', name:'Ideas', color:'#8b5cf6', createdAt: 4}];
+        const dbAPI = {
+            db: null,
+            init: function() {
+                return new Promise((resolve) => {
+                    const req = indexedDB.open('ZingoNotesDB_V12', 1);
+                    req.onupgradeneeded = (e) => {
+                        let db = e.target.result;
+                        if (!db.objectStoreNames.contains('notes')) db.createObjectStore('notes', { keyPath: 'id' });
+                        if (!db.objectStoreNames.contains('searches')) db.createObjectStore('searches', { keyPath: 'id' });
+                        if (!db.objectStoreNames.contains('folders')) { const fs = db.createObjectStore('folders', { keyPath: 'id' }); defaultFolders.forEach(f => fs.put(f)); }
+                    };
+                    req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
+                });
+            },
+            getAll: function(store) { return new Promise(res => { try { this.db.transaction(store, 'readonly').objectStore(store).getAll().onsuccess = e => res(e.target.result); }catch(err){res([]);} }); },
+            put: function(store, data) { return new Promise(res => { try{ this.db.transaction(store, 'readwrite').objectStore(store).put(data).onsuccess = () => res(); }catch(err){res();} }); },
+            delete: function(store, id) { return new Promise(res => { try{ this.db.transaction(store, 'readwrite').objectStore(store).delete(id).onsuccess = () => res(); }catch(err){res();} }); },
+            clear: function(store) { return new Promise(res => { try{ this.db.transaction(store, 'readwrite').objectStore(store).clear().onsuccess = () => res(); }catch(err){res();} }); }
+        };
+
+        let currentNote = null; let targetActionId = null; let activeTab = 'home'; let allNotes = [], allFolders = []; let currentFolderId = null, editingFolderId = null; let pressTimer;
+
+        /* FOLDER LOGIC */
+        const folderColors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'];
+        let selectedFolderColor = '#3b82f6';
+
+        function setupColorPicker() {
+            const picker = document.getElementById('color-picker');
+            picker.innerHTML = folderColors.map(c => `<div class="color-circle" style="background:${c}; border: ${c === selectedFolderColor ? '3px solid var(--text-primary)' : 'none'}; box-shadow: 0 4px 6px rgba(0,0,0,0.2);" onclick="selectFolderColor('${c}')"></div>`).join('');
+            document.getElementById('btn-save-folder').style.backgroundColor = selectedFolderColor;
+            document.getElementById('new-folder-name').style.borderBottomColor = selectedFolderColor;
+        }
+
+        function selectFolderColor(color) { selectedFolderColor = color; setupColorPicker(); }
+
+        function openFolderCreation() {
+            editingFolderId = null; document.getElementById('new-folder-name').value = '';
+            document.getElementById('bs-folder-title').innerText = 'New Folder';
+            document.getElementById('btn-delete-folder').classList.add('hidden');
+            selectFolderColor('#3b82f6'); openBS('bs-folder');
+        }
+
+        function populateFolderEdit() {
+            const f = allFolders.find(x => x.id === editingFolderId); if(!f) return;
+            document.getElementById('new-folder-name').value = f.name;
+            document.getElementById('bs-folder-title').innerText = 'Edit Folder';
+            document.getElementById('btn-delete-folder').classList.remove('hidden');
+            selectFolderColor(f.color); openBS('bs-folder');
+        }
+
+        async function saveFolder() {
+            const name = document.getElementById('new-folder-name').value.trim();
+            if(!name) return alert('Please enter a folder name.');
+            const f = { id: editingFolderId || generateId(), name: name, color: selectedFolderColor, createdAt: editingFolderId ? allFolders.find(x=>x.id===editingFolderId).createdAt : Date.now() };
+            await dbAPI.put('folders', f); closeBS('bs-folder'); loadData('folders');
+        }
+
+        async function deleteCurrentFolder() {
+            if(!confirm("Are you sure you want to delete this folder? Your notes inside will NOT be deleted, they will just be moved to un-folderd.")) return;
+            await dbAPI.delete('folders', editingFolderId);
+            const notesInFolder = allNotes.filter(n => n.folderId === editingFolderId);
+            for(let n of notesInFolder) { n.folderId = null; await dbAPI.put('notes', n); }
+            closeBS('bs-folder'); loadData('folders');
+        }
+
+        function openFolderView(fId) {
+            currentFolderId = fId; const f = allFolders.find(x => x.id === fId); if(!f) return;
+            document.getElementById('folder-view-title').innerHTML = `<svg class="icon" style="color:${f.color}"><use href="#ic-folder"></use></svg> ${f.name}`;
+            renderFolderView(); document.getElementById('folder-view-screen').classList.add('active-slide'); AppRouter.push('folder-view-screen', 'slide');
+        }
+
+        function closeFolderView() { AppRouter.pop(); }
+
+        function renderFolderView() {
+            if(!currentFolderId) return;
+            const active = allNotes.filter(n => !n.deletedAt && n.folderId === currentFolderId).sort((a,b) => {
+                if(a.isFavorite === b.isFavorite) return b.updatedAt - a.updatedAt;
+                return a.isFavorite ? -1 : 1;
+            });
+            const grid = document.getElementById('folder-notes-grid'); grid.className = getGridClass();
+            grid.innerHTML = active.length ? active.map(n => createGridCard(n)).join('') : '<p style="text-align:center; color:var(--text-muted); grid-column:1/-1; padding-top:40px;">No notes in this folder.</p>';
+            attachLongPress('.note-card', 'note');
+        }
+
+        /* NEW OTP STYLE SETUP */
+        function setupOtpInputs() {
+            const inputs = document.querySelectorAll('.pin-box');
+            inputs.forEach((input, index) => {
+                input.addEventListener('input', (e) => {
+                    input.value = input.value.replace(/[^0-9]/g, '');
+                    if (input.value && index < inputs.length - 1) inputs[index + 1].focus();
+                    if (index === inputs.length - 1 && input.value) submitPin(); // Auto submit
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !input.value && index > 0) inputs[index - 1].focus();
+                });
+            });
+        }
+
+        window.onload = async () => {
+            AppRouter.init(); initTheme(); await dbAPI.init(); setupColorPicker(); autoDeleteTrash(); setupOtpInputs();
+            switchTabUI('home'); 
+        };
+
+        function updateDynamicHeader(tab) {
+            const isSearch = tab === 'search'; const isTrash = tab === 'trash';
+            let sub = 'All your notes'; if (tab === 'folders') sub = 'Organize your thoughts'; else if (isSearch) sub = 'Find what you need'; else if (isTrash) sub = 'Deleted items'; else if (tab === 'more') sub = 'Settings & App Info';
+            document.getElementById('header-sub').innerText = sub;
+            let html = '';
+            if(tab === 'home') html = `<button class="btn-icon" onclick="switchTab('search')"><svg class="icon"><use href="#ic-search"></use></svg></button><button class="btn-icon" onclick="toggleDarkMode()"><svg class="icon" id="theme-icon"><use href="#${document.documentElement.classList.contains('dark')?'ic-sun':'ic-moon'}"></use></svg></button>`;
+            else if (isTrash) html = `<button class="btn-icon" style="color:var(--danger-color); background:var(--danger-light);" onclick="emptyTrash()"><svg class="icon"><use href="#ic-delete-sweep"></use></svg></button>`;
+            document.getElementById('header-actions').innerHTML = html;
+        }
+
+        function openBS(id) { document.getElementById(id).classList.add('active'); AppRouter.push(id, 'bs'); }
+        function closeBS(id) { if(AppRouter.stack.length > 0 && AppRouter.stack[AppRouter.stack.length-1].id === id) AppRouter.pop(); else document.getElementById(id).classList.remove('active'); }
+        function hardCloseBS(id) { document.getElementById(id).classList.remove('active'); if(AppRouter.stack.length > 0 && AppRouter.stack[AppRouter.stack.length-1].id === id) AppRouter.stack.pop(); }
+
+        function switchTab(tabId) { switchTabUI(tabId); }
+        function switchTabUI(tabId) {
+            if(activeTab === tabId && tabId !== 'home') return;
+            activeTab = tabId; updateDynamicHeader(tabId);
+            if(tabId === 'search') { document.getElementById('search-input').value = ''; performSearch(); loadSearchHistory(); }
+            
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const targetTab = document.getElementById(`tab-${tabId}`); targetTab.classList.add('active'); targetTab.scrollTop = 0; 
+            document.querySelector(`.nav-btn[data-target="${tabId}"]`).classList.add('active');
+            
+            const fab = document.getElementById('fab');
+            if(tabId === 'home') { fab.style.display = 'flex'; document.getElementById('fab-icon').innerHTML = '<use href="#ic-add"></use>'; }
+            else if(tabId === 'folders') { fab.style.display = 'flex'; document.getElementById('fab-icon').innerHTML = '<use href="#ic-folder"></use>'; }
+            else fab.style.display = 'none';
+            
+            loadData(tabId);
+        }
+
+        function handleFabClick() { if(activeTab === 'home') openEditor(); else if(activeTab === 'folders') openFolderCreation(); }
+
+        async function loadData(tabId) {
+            allNotes = await dbAPI.getAll('notes'); allFolders = await dbAPI.getAll('folders');
+            allFolders.sort((a,b) => (a.createdAt || 0) - (b.createdAt || 0));
+            const active = allNotes.filter(n => !n.deletedAt);
+            document.getElementById('total-notes-count').innerText = active.length;
+            const trash = allNotes.filter(n => n.deletedAt);
+
+            if (tabId === 'home') {
+                let homeNotes = active.filter(n => !n.folderId); 
+                homeNotes.sort((a,b) => {
+                    if(a.isFavorite === b.isFavorite) return b.updatedAt - a.updatedAt;
+                    return a.isFavorite ? -1 : 1;
+                });
+                const recGrid = document.getElementById('home-recent-grid'); recGrid.className = getGridClass();
+                recGrid.innerHTML = homeNotes.length ? homeNotes.map(n => createGridCard(n)).join('') : '<p style="grid-column:1/-1; text-align:center; font-size:13px; color:var(--text-muted); padding:40px 0;">No notes found.</p>';
+                attachLongPress('.note-card', 'note');
+            }
+            else if (tabId === 'folders') {
+                document.getElementById('folders-list').innerHTML = allFolders.map(f => {
+                    const count = active.filter(n => n.folderId === f.id).length;
+                    return `<div data-id="${f.id}" onclick="openFolderView('${f.id}')" class="card folder-card"><div class="folder-icon-box" style="background-color: ${f.color};"><svg class="icon"><use href="#ic-folder"></use></svg></div><h3 class="card-title">${f.name}</h3><p class="card-date" style="margin-top:0; pointer-events:none;">${count} notes</p></div>`;
+                }).join('');
+                attachLongPress('.folder-card', 'folder');
+            }
+            else if (tabId === 'trash') {
+                document.getElementById('trash-list').innerHTML = trash.length ? trash.map(n => `
+                    <div style="background:var(--surface-color); padding:16px; border-radius:20px; border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                        <div style="flex:1; overflow:hidden; padding-right:12px;">
+                            <h3 class="card-title" style="width:100%">${escapeHTML(n.title) || "Untitled"}</h3>
+                            <p style="font-size:10px; color:var(--danger-color); font-weight:bold; text-transform:uppercase;">${30 - Math.floor((Date.now() - n.deletedAt)/86400000)} days left</p>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button onclick="restoreNote('${n.id}')" style="background:var(--surface-hover); border:none; padding:12px; border-radius:12px; color:var(--brand-color); cursor:pointer;"><svg class="icon"><use href="#ic-restore"></use></svg></button>
+                            <button onclick="permDeleteNote('${n.id}')" style="background:var(--danger-light); border:none; padding:12px; border-radius:12px; color:var(--danger-color); cursor:pointer;"><svg class="icon"><use href="#ic-delete-sweep"></use></svg></button>
+                        </div>
+                    </div>`).join('') : `<div style="text-align:center; padding-top:80px;"><svg class="icon" style="width:60px; height:60px; color:var(--text-muted); margin-bottom:16px;"><use href="#ic-delete"></use></svg><h3 style="font-size:16px; font-weight:bold;">Trash is empty</h3></div>`;
+            }
+        }
+
+        function getRelativeTime(timestamp) {
+            if (!timestamp) return "";
+            const diffMs = Date.now() - timestamp;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMins / 60);
+            const diffDays = Math.floor(diffHours / 24);
+
+            if (diffDays > 0) return `${diffDays} DAY${diffDays > 1 ? 'S' : ''} AGO`;
+            if (diffHours > 0) return `${diffHours} HOUR${diffHours > 1 ? 'S' : ''} AGO`;
+            if (diffMins > 0) return `${diffMins} MINUTE${diffMins > 1 ? 'S' : ''} AGO`;
+            return "JUST NOW";
+        }
+
+        /* CARD CREATION */
+        function createGridCard(note) {
+            let fav = note.isFavorite ? `<svg class="icon-sm" style="position:absolute; top:16px; right:16px; color:var(--warning-color); pointer-events: none;"><use href="#ic-bookmark"></use></svg>` : '';
+            let displayTitle = escapeHTML(note.title) || "Untitled";
+            
+            let bodyHtml = "";
+            if (note.isLocked) {
+                bodyHtml = `<div style="margin-top:8px; margin-bottom:12px; pointer-events: none;"><span style="color:var(--danger-color); font-weight:800; font-size:13px;">Password Protected</span></div>`;
+            }
+
+            return `
+            <div data-id="${note.id}" onclick="openEditor('${note.id}')" class="card note-card" style="height:auto; min-height:85px; justify-content: flex-start;">
+                ${fav}
+                <h3 class="card-title" style="margin:0; width:85%; font-size:16px;">${displayTitle}</h3>
+                ${bodyHtml}
+                <span class="card-date" style="color:var(--brand-color); font-size:11px; text-transform:uppercase; letter-spacing:0.5px; margin-top:auto;">${getRelativeTime(note.updatedAt || note.createdAt)}</span>
+            </div>`;
+        }
+
+        /* LONG PRESS FIX (Whole Card Area) */
+        function attachLongPress(selector, type) {
+            document.querySelectorAll(selector).forEach(card => {
+                const t = type; let startY = 0, startX = 0;
+                const fire = (e) => { 
+                    e.preventDefault(); e.stopPropagation(); 
+                    targetActionId = card.dataset.id; 
+                    if(t === 'note') prepareAndOpenNoteOptions(targetActionId); 
+                    if(t === 'folder') { editingFolderId = targetActionId; populateFolderEdit(); } 
+                };
+                card.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; pressTimer = setTimeout(()=>fire(e), 500); }, {passive: false});
+                card.addEventListener('touchmove', (e) => { if(Math.abs(e.touches[0].clientX - startX) > 10 || Math.abs(e.touches[0].clientY - startY) > 10) clearTimeout(pressTimer); }, {passive: true});
+                card.addEventListener('touchend', () => clearTimeout(pressTimer));
+                card.addEventListener('mousedown', (e) => { pressTimer = setTimeout(()=>fire(e), 500); });
+                card.addEventListener('mouseup', () => clearTimeout(pressTimer));
+                card.addEventListener('mouseleave', () => clearTimeout(pressTimer));
+            });
+        }
+
+        function prepareAndOpenNoteOptions(noteId) {
+            if(noteId === 'editor') noteId = currentNote.id; targetActionId = noteId; const n = allNotes.find(x => x.id === noteId); if(!n) return;
+            document.getElementById('opt-fav-text').innerText = n.isFavorite ? "Remove from Favorites" : "Add to Favorites";
+            document.getElementById('opt-fav-icon').innerHTML = n.isFavorite ? '<use href="#ic-bookmark-remove"></use>' : '<use href="#ic-bookmark-add"></use>';
+            document.getElementById('opt-lock-text').innerText = n.isLocked ? "Unlock Note" : "Lock Note";
+            document.getElementById('opt-lock-icon').innerHTML = n.isLocked ? '<use href="#ic-lock-open"></use>' : '<use href="#ic-lock"></use>';
+            openBS('bs-note-options');
+        }
+
+        /* PIN LOGIC (OTP Style) */
+        let pendingPinAction = null; let pendingNoteId = null;
+        function promptPin(action, noteId) {
+            pendingPinAction = action; pendingNoteId = noteId; 
+            const inputs = document.querySelectorAll('.pin-box'); inputs.forEach(i=>i.value='');
+            document.getElementById('pin-error').classList.add('hidden');
+            
+            document.getElementById('pin-title').innerText = action === 'lock' ? "Set PIN" : "Enter PIN";
+            if (action === 'delete') document.getElementById('pin-desc').innerText = "Enter PIN to delete this note.";
+            else document.getElementById('pin-desc').innerText = action === 'lock' ? "Create a 6-digit PIN." : "This note is password protected.";
+            
+            openBS('bs-pin'); setTimeout(()=> inputs[0].focus(), 300);
+        }
+
+        async function submitPin() {
+            const inputs = document.querySelectorAll('.pin-box');
+            let pin = ''; inputs.forEach(i => pin += i.value);
+            if(pin.length !== 6) return;
+            
+            const err = document.getElementById('pin-error');
+            const n = allNotes.find(x => x.id === pendingNoteId);
+            
+            const resetOtp = () => { err.innerText = "Incorrect PIN!"; err.classList.remove('hidden'); inputs.forEach(i=>i.value=''); inputs[0].focus(); };
+
+            if(pendingPinAction === 'lock') {
+                n.isLocked = true; n.pin = pin; n.updatedAt = Date.now(); await dbAPI.put('notes', n); closeBS('bs-pin'); if(!currentNote) { if(currentFolderId) renderFolderView(); else loadData(activeTab); }
+            } else if (pendingPinAction === 'unlock') {
+                if(n.pin !== pin) { resetOtp(); return; }
+                n.isLocked = false; n.pin = null; n.updatedAt = Date.now(); await dbAPI.put('notes', n); closeBS('bs-pin'); if(!currentNote) { if(currentFolderId) renderFolderView(); else loadData(activeTab); }
+            } else if (pendingPinAction === 'open') {
+                if(n.pin !== pin) { resetOtp(); return; }
+                err.classList.add('hidden'); hardCloseBS('bs-pin'); setTimeout(() => { proceedOpenEditor(n.id, n.folderId); }, 100);
+            } else if (pendingPinAction === 'delete') {
+                if(n.pin !== pin) { resetOtp(); return; }
+                n.deletedAt = Date.now(); await dbAPI.put('notes', n); closeBS('bs-pin');
+                if(currentNote) closeEditor(); else { if(currentFolderId) renderFolderView(); else loadData(activeTab); }
+            }
+        }
+
+        function openEditor(id = null, folderId = null) {
+            if(id) { const n = allNotes.find(x => x.id === id); if(n && n.isLocked) { promptPin('open', id); return; } if(activeTab === 'search') saveSearchQuery(document.getElementById('search-input').value.trim()); }
+            proceedOpenEditor(id, folderId);
+        }
+
+        function proceedOpenEditor(id = null, folderId = null) {
+            document.getElementById('editor-screen').classList.add('active-slide'); AppRouter.push('editor-screen', 'slide');
+            currentNote = id ? allNotes.find(n => n.id === id) : { id: generateId(), title: '', content: '', folderId: folderId, isFavorite: false, isLocked: false, pin: null, createdAt: Date.now(), updatedAt: Date.now(), deletedAt: null };
+            targetActionId = currentNote.id; document.getElementById('note-title').value = currentNote.title || ''; document.getElementById('note-content').value = currentNote.content || '';
+            
+            let fName = "UNFOLDED"; let fColor = "var(--text-muted)"; let isFolded = false;
+            if(currentNote.folderId) { const f = allFolders.find(x=>x.id === currentNote.folderId); if(f) { fName = f.name.toUpperCase(); fColor = f.color; isFolded = true; } }
+            const badge = document.getElementById('editor-folder-badge'); document.getElementById('editor-folder-label').innerText = fName; document.getElementById('editor-folder-icon').style.color = fColor; badge.style.backgroundColor = isFolded ? fColor + '1A' : 'var(--surface-color)'; badge.style.color = isFolded ? fColor : 'var(--text-secondary)';
+            updateIcons();
+        }
+
+        async function autoSaveNote() {
+            if(!currentNote) return; currentNote.title = document.getElementById('note-title').value; currentNote.content = document.getElementById('note-content').value; currentNote.updatedAt = Date.now(); await dbAPI.put('notes', currentNote);
+            const idx = allNotes.findIndex(x => x.id === currentNote.id); if(idx > -1) allNotes[idx] = currentNote; else allNotes.push(currentNote);
+        }
+
+        function closeEditor() { if(AppRouter.stack.length > 0 && AppRouter.stack[AppRouter.stack.length-1].id === 'editor-screen') AppRouter.pop(); else { document.getElementById('editor-screen').classList.remove('active-slide'); closeEditorLogic(); } }
+        async function closeEditorLogic() { if(currentNote) { const t = currentNote.title.trim(); const c = currentNote.content.trim(); if(!t && !c && !currentNote.isFavorite && !currentNote.isLocked) await dbAPI.delete('notes', currentNote.id); } currentNote = null; if(currentFolderId) renderFolderView(); else loadData(activeTab); }
+        function updateIcons() { const favBtn = document.getElementById('btn-fav'); const favIcon = document.getElementById('fav-icon'); if(currentNote && currentNote.isFavorite) { favBtn.style.color = 'var(--warning-color)'; favIcon.innerHTML = '<use href="#ic-bookmark"></use>'; } else { favBtn.style.color = 'var(--text-muted)'; favIcon.innerHTML = '<use href="#ic-bookmark-add"></use>'; } }
+
+        /* ADVANCED INFO SCREENS TEXT */
+        const infoContents = {
+            about: `<div style="text-align:center; margin-bottom:24px;"><div style="font-size:60px; margin-bottom:12px;">📒</div><h3 style="font-size:24px; font-weight:900; margin-bottom:8px;">Zingo Notes</h3><p style="color:var(--text-secondary); font-size:14px; line-height:1.6;">Zingo Notes is a simple and privacy-focused note-taking application designed to help users organize notes, ideas, tasks, and important information.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom: 24px;"><h4 style="font-size:14px; font-weight:bold; margin-bottom:12px;">Key Features:</h4><ul style="list-style:none; display:flex; flex-direction:column; gap:10px;"><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Create and manage notes</span></li><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Organize notes using folders</span></li><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Search notes instantly</span></li><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Note lock protection</span></li><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Favorites and pinning</span></li><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Backup & Restore</span></li><li style="display:flex; align-items:center; gap:8px;"><svg class="icon-sm" style="color:var(--brand-color);"><use href="#ic-check"></use></svg><span style="font-size:14px; font-weight:500;">Dark Mode Support</span></li></ul></div><div style="text-align:center;"><h4 style="font-size:12px; font-weight:bold; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">Tagline</h4><p style="font-size:14px; font-weight:bold; color:var(--brand-color);">Write • Save • Remember</p></div>`,
+            developer: `<div style="text-align:center; margin-bottom:24px;"><div style="width:80px; height:80px; background:var(--brand-light); border-radius:50%; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:var(--brand-color);">S</div><h3 style="font-size:22px; font-weight:900; margin-bottom:4px;">Md Sazzidul Islam</h3><p style="font-size:12px; color:var(--brand-color); font-weight:bold; text-transform:uppercase;">Founder & Developer</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom:16px;"><p style="font-size:14px; line-height:1.6; margin-bottom: 12px;">Founder and Independent Developer at Sazzidul Corporation.</p><p style="font-size:14px; line-height:1.6;">Passionate about technology, software development, digital products, and building useful applications that focus on simplicity, privacy, and user experience.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom: 16px;"><h4 style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">Organization</h4><p style="font-size:15px; font-weight:bold;">Sazzidul Corporation</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom: 16px;"><h4 style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">Vision</h4><p style="font-size:14px; line-height: 1.6; font-weight: 500;">To build reliable digital products that help people learn, create, and stay productive.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom: 24px;"><h4 style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">Contact</h4><a href="mailto:support.sazzidulcorp@gmail.com" style="display:flex; align-items:center; gap:8px; text-decoration: none; color: var(--text-primary); font-weight: bold;"><span style="font-size: 20px;">📧</span> support.sazzidulcorp@gmail.com</a></div><div style="text-align:center; padding: 0 10px;"><p style="font-size:13px; color:var(--text-secondary); line-height: 1.6; font-style:italic; margin-bottom:16px;">Thank you for supporting independent developers and using applications created by Sazzidul Corporation.</p><p style="font-size:11px; font-weight:bold; color:var(--text-muted); text-transform:uppercase;">Copyright © 2026 Sazzidul Corporation<br>All Rights Reserved</p></div>`,
+            whatsnew: `<div style="background:var(--surface-color); padding:24px; border-radius:24px; margin-bottom:24px;"><h3 style="font-size:18px; font-weight:900; margin-bottom:4px;">Version 1.0.0</h3><p style="color:var(--brand-color); font-weight:bold; font-size:13px;">Initial Release</p></div><p style="font-size:14px; line-height:1.6; color:var(--text-secondary); margin-bottom:24px; padding:0 8px;">Welcome to the first public release of Zingo Notes!<br><br>Thank you for choosing Zingo Notes. This version introduces the core features designed to help you organize your ideas, notes, and tasks efficiently.</p><h4 style="font-size:16px; font-weight:900; margin-bottom:16px; display:flex; align-items:center; gap:8px;"><span style="font-size:20px;">✨</span> New Features</h4><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom:24px;"><ul style="list-style:none; display:flex; flex-direction:column; gap:16px;"><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Create and manage notes</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Organize notes with folders</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Fast note search</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Favorite important notes</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Pin notes for quick access</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Lock notes for privacy</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Trash system with restore</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Dark Mode support</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Backup & Restore functionality</span></li><li style="display:flex; align-items:center; gap:12px;"><div style="background:var(--brand-light); color:var(--brand-color); padding:6px; border-radius:8px;"><svg class="icon-sm"><use href="#ic-check"></use></svg></div><span style="font-size:14px; font-weight:500;">Share notes easily</span></li></ul></div><h4 style="font-size:16px; font-weight:900; margin-bottom:16px; display:flex; align-items:center; gap:8px;"><span style="font-size:20px;">🚀</span> Coming Soon</h4><div style="background:var(--surface-color); padding:20px; border-radius:20px; margin-bottom:32px;"><ul style="list-style:disc; padding-left:16px; display:flex; flex-direction:column; gap:12px; color:var(--text-secondary);"><li style="font-size:14px; font-weight:500;">Image Attachments</li><li style="font-size:14px; font-weight:500;">PDF Export</li><li style="font-size:14px; font-weight:500;">Voice Notes</li><li style="font-size:14px; font-weight:500;">Smart Tags</li><li style="font-size:14px; font-weight:500;">AI-Powered Features</li><li style="font-size:14px; font-weight:500;">Cloud Backup & Sync</li></ul></div><div style="text-align:center;"><p style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">Thank you for supporting Zingo Notes.</p><p style="font-size:14px; font-weight:bold; color:var(--brand-color); margin-bottom:24px;">Write • Save • Remember</p><p style="font-size:11px; font-weight:bold; color:var(--text-muted); text-transform:uppercase;">Version: 1.0.0 Stable<br>Copyright © 2026 Sazzidul Corporation<br>All Rights Reserved.</p></div>`,
+            privacy: `<div style="background:var(--brand-color); color:white; padding:24px; border-radius:24px; margin-bottom:24px;"><h2 style="font-size:24px; font-weight:900; margin-bottom:8px;">Privacy Policy</h2><p style="font-size:13px; opacity:0.9;">Effective Date: 13 June 2026</p></div><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:24px; padding:0 8px;">Welcome to Zingo Notes.<br><br>Zingo Notes is developed and maintained by Sazzidul Corporation. We value your privacy and are committed to protecting your information.</p><div style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px;"><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">1. Information We Collect</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:12px;">Zingo Notes does not require account registration and does not intentionally collect personal information such as:</p><ul style="list-style:disc; padding-left:16px; font-size:14px; color:var(--text-secondary); line-height:1.6;"><li>Name</li><li>Phone Number</li><li>Address</li><li>Contacts</li><li>Photos</li><li>Microphone Data</li><li>Location Data</li></ul></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">2. Notes and User Content</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">Notes created within the application remain under the user's control. We do not manually access, review, sell, or share your notes.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">3. Data Storage</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">Notes and application data may be stored locally on your device to provide core functionality. Users are responsible for managing and backing up their own data.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">4. Data Sharing</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">We do not sell, rent, or share personal information with third parties.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">5. Security</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">We strive to provide a secure experience, but users are responsible for protecting their devices and backup files.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">6. Children's Privacy</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">Zingo Notes is suitable for general audiences and does not knowingly collect personal information from children.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">7. Changes to This Policy</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">This Privacy Policy may be updated from time to time. Updated versions will be reflected within the application.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:12px;">8. Contact Us</h3><p style="font-size:14px; color:var(--text-secondary); margin-bottom:4px;">For privacy-related questions:</p><p style="font-size:14px; font-weight:bold; color:var(--text-primary);">Sazzidul Corporation</p><a href="mailto:support.sazzidulcorp@gmail.com" style="font-size:14px; color:var(--brand-color); font-weight:bold; text-decoration:none;">support.sazzidulcorp@gmail.com</a></div></div><div style="text-align:center;"><p style="font-size:11px; font-weight:bold; color:var(--text-muted); text-transform:uppercase;">Copyright © 2026 Sazzidul Corporation.<br>All Rights Reserved.</p></div>`,
+            terms: `<div style="background:var(--text-primary); color:white; padding:24px; border-radius:24px; margin-bottom:24px;"><h2 style="font-size:24px; font-weight:900; margin-bottom:8px;">Terms & Conditions</h2><p style="font-size:13px; opacity:0.9;">Effective Date: 13 June 2026</p></div><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:24px; padding:0 8px;">By using Zingo Notes, you agree to the following terms.</p><div style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px;"><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">1. Acceptance of Terms</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">By accessing or using Zingo Notes, you agree to comply with these Terms & Conditions.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">2. Use of the Application</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:8px;">Zingo Notes is intended for personal and professional note-taking purposes.</p><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">Users must use the application responsibly and in accordance with applicable laws.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:12px;">3. User Responsibility</h3><p style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">Users are responsible for:</p><ul style="list-style:disc; padding-left:16px; font-size:14px; color:var(--text-secondary); line-height:1.6;"><li>Managing their notes</li><li>Maintaining backups</li><li>Protecting their devices</li><li>Securing any passwords or locks used within the app</li></ul></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">4. Data and Backups</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:8px;">Users retain ownership of all notes and content created within the application.</p><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">Sazzidul Corporation is not responsible for lost, deleted, corrupted, or inaccessible data.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">5. Intellectual Property</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">The application name, branding, logo, design elements, and software belong to Sazzidul Corporation unless otherwise stated.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">6. Limitation of Liability</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:8px;">Zingo Notes is provided on an "as is" basis.</p><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:8px;">Sazzidul Corporation shall not be held responsible for:</p><ul style="list-style:disc; padding-left:16px; font-size:14px; color:var(--text-secondary); line-height:1.6;"><li>Data loss</li><li>Device issues</li><li>Service interruptions</li><li>Indirect damages resulting from app usage</li></ul></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">7. Updates</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">We may update, modify, improve, or discontinue parts of the application without prior notice.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">8. Termination</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">Users may stop using the application at any time by uninstalling it from their devices.</p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:12px;">9. Contact Information</h3><p style="font-size:14px; color:var(--text-secondary); margin-bottom:4px;">Developer: <strong style="color:var(--text-primary)">Sazzidul Corporation</strong></p><p style="font-size:14px; color:var(--text-secondary);">Email: <a href="mailto:support.sazzidulcorp@gmail.com" style="color:var(--brand-color); font-weight:bold; text-decoration:none;">support.sazzidulcorp@gmail.com</a></p></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h3 style="font-size:16px; font-weight:bold; margin-bottom:8px;">10. Governing Law</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">These Terms & Conditions shall be governed by the applicable laws of India.</p></div></div><div style="text-align:center;"><p style="font-size:11px; font-weight:bold; color:var(--text-muted); text-transform:uppercase;">Copyright © 2026 Sazzidul Corporation.<br>All Rights Reserved.</p></div>`,
+            feedback: `<div style="text-align:center; margin-bottom:24px; padding-top:20px;"><span style="font-size:50px;">💡</span><h3 style="font-size:24px; font-weight:900; margin-top:8px; margin-bottom:8px;">We value your feedback.</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; padding:0 16px;">Your suggestions help us improve Zingo Notes and build better features for future updates.</p></div><div style="background:var(--surface-color); padding:24px; border-radius:24px; margin-bottom:24px;"><h4 style="font-size:14px; font-weight:bold; margin-bottom:16px;">You can share:</h4><ul style="list-style:disc; padding-left:16px; display:flex; flex-direction:column; gap:12px; color:var(--text-secondary); font-size:14px;"><li style="font-weight:500;">Feature Requests</li><li style="font-weight:500;">Bug Reports</li><li style="font-weight:500;">Design Suggestions</li><li style="font-weight:500;">Performance Issues</li><li style="font-weight:500;">General Feedback</li></ul></div><div style="text-align:center; margin-bottom:32px;"><h4 style="font-size:12px; font-weight:bold; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px;">Send Feedback To</h4><a href="mailto:sazzidulislam9@gmail.com?subject=Zingo%20Notes%20Feedback" style="display:inline-flex; align-items:center; gap:12px; background:var(--brand-color); color:white; padding:16px 24px; border-radius:16px; text-decoration:none; font-size:15px; font-weight:bold;"><svg class="icon"><use href="#ic-mail"></use></svg> sazzidulislam9@gmail.com</a></div><div style="text-align:center; padding:0 16px;"><p style="font-size:13px; color:var(--text-secondary); line-height:1.6; margin-bottom:16px;">We carefully review user feedback and may include popular suggestions in future versions of Zingo Notes.</p><p style="font-size:14px; font-weight:bold; color:var(--text-primary); margin-bottom:8px;">Thank you for helping us improve.</p><p style="font-size:13px; font-weight:bold; color:var(--brand-color);">— Sazzidul Corporation</p></div>`,
+            support: `<div style="text-align:center; margin-bottom:32px; padding-top:20px;"><div style="width:80px; height:80px; background:var(--brand-light); border-radius:24px; mx-auto flex items-center justify-center margin-bottom:16px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;"><svg class="icon" style="width:40px; height:40px; color:var(--brand-color);"><use href="#ic-support"></use></svg></div><h3 style="font-size:22px; font-weight:900; margin-bottom:8px;">Need help with Zingo Notes?</h3><p style="font-size:14px; color:var(--text-secondary); line-height:1.6; padding:0 16px;">If you are experiencing issues, have questions, or need assistance using the app, feel free to contact us.</p></div><div style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px;"><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h4 style="font-size:12px; font-weight:bold; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px;">App Support</h4><a href="mailto:sazzidulislam9@gmail.com" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--brand-color); font-weight:bold; font-size:15px;"><span style="font-size:20px;">📧</span> sazzidulislam9@gmail.com</a></div><div style="background:var(--surface-color); padding:20px; border-radius:20px;"><h4 style="font-size:12px; font-weight:bold; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px;">Developer Support</h4><a href="mailto:support.sazzidulcorp@gmail.com" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--brand-color); font-weight:bold; font-size:15px;"><span style="font-size:20px;">📧</span> support.sazzidulcorp@gmail.com</a></div><div style="background:var(--surface-color); padding:20px; border-radius:20px; display:flex; justify-content:space-between; align-items:center;"><div><h4 style="font-size:12px; font-weight:bold; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Support Hours</h4><p style="font-size:14px; font-weight:bold; color:var(--text-primary);">Monday – Sunday</p></div><div><h4 style="font-size:12px; font-weight:bold; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px; text-align:right;">Response Time</h4><p style="font-size:14px; font-weight:bold; color:var(--text-primary); text-align:right;">24–72 Hours</p></div></div></div><div style="text-align:center;"><p style="font-size:14px; font-weight:bold; color:var(--text-primary); margin-bottom:8px;">Thank you for using Zingo Notes.</p><p style="font-size:13px; font-weight:bold; color:var(--brand-color);">— Sazzidul Corporation</p></div>`
+        };
+
+        function openInfoScreen(type) { let titles = { about: 'About Zingo', developer: 'About Developer', privacy: 'Privacy Policy', terms: 'Terms & Conditions', support: 'Contact Support', whatsnew: "What's New", feedback: "Feedback" }; document.getElementById('info-screen-scroll').scrollTop = 0; document.getElementById('info-screen-title').innerText = titles[type]; document.getElementById('info-screen-content').innerHTML = infoContents[type]; document.getElementById('info-screen').style.display = 'flex'; setTimeout(() => { document.getElementById('info-screen').classList.add('active-slide'); AppRouter.push('info-screen', 'slide'); }, 10); }
+        function closeInfoScreen() { if(AppRouter.stack.length > 0 && AppRouter.stack[AppRouter.stack.length-1].id === 'info-screen') AppRouter.pop(); else { document.getElementById('info-screen').classList.remove('active-slide'); setTimeout(() => { document.getElementById('info-screen').style.display = 'none'; }, 300); } }
+
+        /* MENU ACTIONS */
+        async function actionToggleFav() { const n = allNotes.find(x => x.id === targetActionId) || currentNote; n.isFavorite = !n.isFavorite; n.updatedAt = Date.now(); await dbAPI.put('notes', n); closeBS('bs-note-options'); if(currentNote) updateIcons(); else { if(currentFolderId) renderFolderView(); else loadData(activeTab); } }
+        function actionToggleLock() { const n = allNotes.find(x => x.id === targetActionId) || currentNote; hardCloseBS('bs-note-options'); setTimeout(() => { if(n.isLocked) promptPin('unlock', n.id); else promptPin('lock', n.id); }, 100); }
+        function actionMoveToFolder() { closeBS('bs-note-options'); const list = document.getElementById('move-folder-list'); let html = `<button onclick="doMoveFolder(null)" class="bs-menu-btn"><svg class="icon"><use href="#ic-home"></use></svg> Remove from Folders</button>`; html += allFolders.map(f => `<button onclick="doMoveFolder('${f.id}')" class="bs-menu-btn"><svg class="icon" style="color:${f.color}"><use href="#ic-folder"></use></svg> ${f.name}</button>`).join(''); list.innerHTML = html; setTimeout(() => openBS('bs-move-folder'), 200); }
+        async function doMoveFolder(fId) { const n = allNotes.find(x => x.id === targetActionId) || currentNote; n.folderId = fId; n.updatedAt = Date.now(); await dbAPI.put('notes', n); closeBS('bs-move-folder'); if(currentNote) { document.getElementById('editor-folder-label').innerText = fId ? allFolders.find(x=>x.id===fId).name.toUpperCase() : "UNFOLDED"; const fC = fId ? allFolders.find(x=>x.id===fId).color : "var(--text-muted)"; document.getElementById('editor-folder-icon').style.color = fC; document.getElementById('editor-folder-badge').style.backgroundColor = fId ? fC+'1A' : 'var(--surface-color)'; document.getElementById('editor-folder-badge').style.color = fId ? fC : 'var(--text-secondary)'; } else { if(currentFolderId) renderFolderView(); else loadData(activeTab); } }
+        async function actionDuplicate() { const n = allNotes.find(x=>x.id===targetActionId) || currentNote; await dbAPI.put('notes', {...n, id: generateId(), title: n.title+" (Copy)", isLocked: false, pin: null, createdAt: Date.now(), updatedAt: Date.now()}); closeBS('bs-note-options'); if(currentNote) closeEditor(); else { if(currentFolderId) renderFolderView(); else loadData(activeTab); } }
+        async function actionExportTxt() { const n = allNotes.find(x=>x.id===targetActionId) || currentNote; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([n.title+"\n\n"+n.content], { type: "text/plain" })); a.download = (n.title||"Note")+".txt"; a.click(); closeBS('bs-note-options'); }
+        async function actionDelete() { 
+            const n = allNotes.find(x=>x.id===targetActionId) || currentNote; 
+            if(n.isLocked) { hardCloseBS('bs-note-options'); setTimeout(() => promptPin('delete', n.id), 100); return; }
+            n.deletedAt = Date.now(); await dbAPI.put('notes', n); closeBS('bs-note-options'); 
+            if(currentNote) closeEditor(); else { if(currentFolderId) renderFolderView(); else loadData(activeTab); } 
+        }
+        async function actionShareNote() { const n = allNotes.find(x=>x.id===targetActionId) || currentNote; if (navigator.share) { try { await navigator.share({ title: n.title, text: n.content }); } catch(e){} } else { alert("Sharing is not supported on this browser."); } closeBS('bs-note-options'); }
+
+        async function performSearch() { 
+            const q = document.getElementById('search-input').value.trim().toLowerCase(); 
+            const resArea = document.getElementById('search-results-list'); 
+            if(!q) { resArea.innerHTML = ''; document.getElementById('search-result-title').classList.add('hidden'); return; } 
+            
+            const active = allNotes.filter(n => !n.deletedAt && (n.title||'').toLowerCase().includes(q)); 
+            document.getElementById('search-result-title').classList.remove('hidden'); 
+            resArea.innerHTML = active.length ? active.map(n => `<div onclick="openEditor('${n.id}')" class="card list-view" style="flex-direction:row; align-items:center; justify-content:space-between;"><div style="flex:1; overflow:hidden; padding-right:12px;"><h3 class="card-title" style="width:100%; margin:0;">${escapeHTML(n.title)||"Untitled"}</h3></div><span style="font-size:10px; color:var(--text-muted); white-space:nowrap;">${getRelativeTime(n.updatedAt||n.createdAt)}</span></div>`).join('') : '<p style="text-align:center; font-size:13px; color:var(--text-muted); padding:40px 0;">No matches found.</p>'; 
+        }
+        
+        async function saveSearchQuery(query) { if(!query) return; const allS = await dbAPI.getAll('searches'); const existing = allS.find(x => x.query.toLowerCase() === query.toLowerCase()); if(existing) await dbAPI.delete('searches', existing.id); await dbAPI.put('searches', { id: Date.now(), query: query }); }
+        async function loadSearchHistory() { let allS = await dbAPI.getAll('searches'); allS.sort((a,b) => b.id - a.id); allS = allS.slice(0, 10); const container = document.getElementById('search-history-container'); const list = document.getElementById('search-history-list'); if(allS.length > 0) { container.classList.remove('hidden'); list.innerHTML = allS.map(s => `<button onclick="fillSearch('${s.query.replace(/'/g, "\\'")}')" style="background:var(--surface-color); border:1px solid var(--border-color); padding:6px 12px; border-radius:8px; color:var(--text-primary); cursor:pointer;">${s.query}</button>`).join(''); } else { container.classList.add('hidden'); } }
+        function fillSearch(q) { document.getElementById('search-input').value = q; performSearch(); }
+        async function clearSearchHistory() { await dbAPI.clear('searches'); loadSearchHistory(); }
+        async function restoreNote(id) { const n = allNotes.find(x=>x.id===id); n.deletedAt = null; await dbAPI.put('notes', n); loadData('trash'); }
+        async function permDeleteNote(id) { await dbAPI.delete('notes', id); loadData('trash'); }
+        async function emptyTrash() { const t = allNotes.filter(n=>n.deletedAt); for(let n of t) await dbAPI.delete('notes', n.id); loadData('trash'); }
+        async function autoDeleteTrash() { const notes = await dbAPI.getAll('notes'); const now = Date.now(); for(let n of notes) { if(n.deletedAt && (now - n.deletedAt > 2592000000)) await dbAPI.delete('notes', n.id); } }
+
+        function selectStar(count) { const stars = document.getElementById('rate-stars').children; for(let i=0; i<5; i++) { if(i < count) { stars[i].style.color = '#facc15'; stars[i].style.opacity = '1'; } else { stars[i].style.color = 'var(--text-muted)'; stars[i].style.opacity = '0.3'; } } document.getElementById('btn-submit-rate').classList.remove('hidden'); }
+        function submitRatingInApp() { document.getElementById('rate-default-ui').classList.add('hidden'); document.getElementById('rate-thank-you-ui').classList.remove('hidden'); }
+        function resetRateDialog() { document.getElementById('rate-default-ui').classList.remove('hidden'); document.getElementById('rate-thank-you-ui').classList.add('hidden'); document.getElementById('btn-submit-rate').classList.add('hidden'); const stars = document.getElementById('rate-stars').children; for(let i=0; i<5; i++) { stars[i].style.color = 'var(--text-muted)'; stars[i].style.opacity = '0.3'; } }
+        async function exportJSON() { const data = encodeURIComponent(JSON.stringify({ notes: await dbAPI.getAll('notes'), folders: await dbAPI.getAll('folders') })); const a = document.createElement('a'); a.href = "data:text/json;charset=utf-8," + data; a.download = "Zingo_Backup.json"; a.click(); }
+        function importBackup(e) { const r = new FileReader(); r.onload = async (ev) => { try { const parsed = JSON.parse(ev.target.result); if(parsed.notes) for(let n of parsed.notes) await dbAPI.put('notes', n); if(parsed.folders) for(let f of parsed.folders) await dbAPI.put('folders', f); alert("Restored!"); loadData(activeTab); } catch { alert("Invalid File"); } }; r.readAsText(e.target.files[0]); }
+    </script>
+</body>
+</html>
